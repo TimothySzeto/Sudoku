@@ -1,11 +1,12 @@
 // My name: Timothy Szeto
 // CS 143
-// HW Core Topics: Sudoku #2 (isValid, isSolved)
+// HW Core Topics: Sudoku #3 (solve)
 //
 // This program will have a 2D Array as its field, a method to return sudoku board and the constuctor  
 // to read input from a file and store information of the sudoku board into the 2D Array.
 // It will also have a method isValid to test if the sudoku is valid or not and have a mothod isSolved
 // to see if the sudoku is solved.
+// Now, it has a recursive solve method to solve the sudoku.
 
 import java.util.*;
 import java.io.*;
@@ -184,5 +185,56 @@ public class SudokuBoard {
       }
    }
    
-   
+   //pre: none
+   //post: return true if the board is solved, else return false.
+   public boolean solve(){
+      if(!isValid()){
+         return false;
+      }else if(isSolved()){
+         return true;
+      }else{
+         for(int row = 0; row<9; row++){
+            for(int col = 0; col<9; col++){
+               if(data[row][col] == 0){
+                  for(int i = 1; i<=9; i++){
+                     data[row][col] = i;
+                     if(solve()){
+                        return true;
+                     }
+                  }
+                  data[row][col] = 0;
+                  return false;
+               }
+            }
+         }
+      }
+      return false;
+   }
 }
+
+/*
+ Initial board
+ 827154396
+ 965 27148
+ 3416 9752
+          
+          
+ 61897 435
+ 786235 14
+ 1547968 3
+ 23984    
+ 
+ 
+ Solving board...SOLVED in 0.005 seconds.
+ 
+ 827154396
+ 965327148
+ 341689752
+ 472513689
+ 593468271
+ 618972435
+ 786235914
+ 154796823
+ 239841567
+ 
+ */
